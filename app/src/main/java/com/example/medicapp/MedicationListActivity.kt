@@ -123,6 +123,8 @@ class MedicationListActivity : AppCompatActivity(), OnItemClickListener {
             val intent = Intent(this, IntakeHistoryActivity::class.java)
             startActivity(intent)
         }
+
+        updateFilterButtonStyles()
     }
 
     override fun onResume() {
@@ -170,14 +172,14 @@ class MedicationListActivity : AppCompatActivity(), OnItemClickListener {
                 FilterStatus.ALL -> {}
             }
 
-            if (list.isEmpty()) {
-                tvEmpty.visibility = View.VISIBLE
-                rvMedication.visibility = View.GONE
-            } else {
-                tvEmpty.visibility = View.GONE
-                rvMedication.visibility = View.VISIBLE
-                medicationAdapter.updateList(list)
-            }
+        medicationAdapter.updateList(list)
+
+        if (list.isEmpty()) {
+            tvEmpty.visibility = View.VISIBLE
+            rvMedication.visibility = View.GONE
+        } else {
+            tvEmpty.visibility = View.GONE
+            rvMedication.visibility = View.VISIBLE
         }
     }
 }
