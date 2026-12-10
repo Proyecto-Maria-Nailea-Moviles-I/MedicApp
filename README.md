@@ -10,7 +10,6 @@
 El objetivo consiste en facilitar la organización y el seguimiento de medicamentos, permitir registrar medicamentos, configurar horarios, llevar un historial de tomas y recibir recordatorios.
 
 ## Mockups de la Aplicación
-
 ### Pantalla de Inicio
 Muestra un resumen de los medicamentos registrados, las próximas tomas programadas y los horarios correspondientes.
 
@@ -50,4 +49,6 @@ Permite consultar un registro de las tomas de medicamentos, mostrando la fecha, 
 Muestra mensajes importantes y solicita confirmación antes de realizar acciones como eliminar un medicamento.
 
 ![Mockup pantalla 8](Mockups/Pantalla%207.png)
+
+
 

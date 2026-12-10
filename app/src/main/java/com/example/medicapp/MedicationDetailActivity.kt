@@ -167,7 +167,6 @@ class MedicationDetailActivity : AppCompatActivity() {
             Toast.makeText(this, R.string.msg_intake_recorded, Toast.LENGTH_SHORT).show()
             dialog.dismiss()
         }
-
         dialog.show()
     }
 
