@@ -9,30 +9,6 @@
 
 El objetivo consiste en facilitar la organización y el seguimiento de medicamentos, permitir registrar medicamentos, configurar horarios, llevar un historial de tomas y recibir recordatorios.
 
-## Estado del Proyecto - Entregable 1 (Room + CRUD + Pantallas)
-
-### Funcionalidades Completadas
-- [x] **Persistencia Local con Room**: Configuración de `AppDatabase`, `MedicationDao`, `MedicationEntity`, `Converters` y `MedicationRoomRepository`.
-- [x] **Gestión Completa de Medicamentos (CRUD)**:
-  - **Crear / Registrar**: Registro de nuevos medicamentos desde `MedicationActivity`.
-  - **Consultar / Buscar**: Búsqueda por ID en `MedicationActivity` y por ID o Nombre en `MedicationListActivity`.
-  - **Actualizar / Editar**: Carga de datos existentes en modo edición y actualización persistida.
-  - **Eliminar**: Eliminación persistida de medicamentos con diálogos de confirmación desde `MedicationDetailActivity`.
-- [x] **Diálogos de Confirmación**: Diálogos de confirmación antes de guardar/actualizar cambios y antes de eliminar un registro.
-- [x] **Listado y Filtros**: Visualización dinámica en `MedicationListActivity` con filtros por estado (Todos, Activos, Completados).
-- [x] **Persistencia en Inicio**: Visualización de los medicamentos registrados en `MainActivity`.
-
-### Funcionalidades Pendientes
-- [ ] Integración en tiempo real con cámara/galería para fotografías de medicamentos.
-- [ ] Ubicación geográfica interactiva en tiempo real para farmacias cercanas.
-- [ ] Sistema de notificaciones programadas (Push/AlarmManager) para tomas de medicamentos.
-
-## Enlace al Video Demostrativo
-
-- [Video Demostrativo de MedicApp](https://youtube.com/link_de_ejemplo) *(Reemplazar con el enlace final del video)*
-
----
-
 ## Mockups de la Aplicación
 
 ### Pantalla de Inicio
@@ -74,3 +50,4 @@ Permite consultar un registro de las tomas de medicamentos, mostrando la fecha, 
 Muestra mensajes importantes y solicita confirmación antes de realizar acciones como eliminar un medicamento.
 
 ![Mockup pantalla 8](Mockups/Pantalla%207.png)
+
