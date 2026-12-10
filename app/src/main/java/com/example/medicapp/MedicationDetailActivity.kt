@@ -6,15 +6,19 @@ import android.widget.Button
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import com.example.medicapp.data.memory.sharedMedicationRepository
+import androidx.lifecycle.lifecycleScope
 import com.example.medicapp.domain.model.Medication
 import com.example.medicapp.util.util
+import com.example.medicapp.viewmodel.MedicationViewModel
+import kotlinx.coroutines.launch
 
-class   MedicationDetailActivity : AppCompatActivity() {
+class MedicationDetailActivity : AppCompatActivity() {
 
     private var currentMedication: Medication? = null
+    private var medicationId: String? = null
 
     private lateinit var tvName: TextView
     private lateinit var tvDosage: TextView
@@ -26,6 +30,10 @@ class   MedicationDetailActivity : AppCompatActivity() {
     private lateinit var tvEndDate: TextView
     private lateinit var tvStatus: TextView
     private lateinit var tvNotes: TextView
+
+    private val medicationViewModel: MedicationViewModel by viewModels {
+        MedicationViewModel.Factory(application)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,23 +60,13 @@ class   MedicationDetailActivity : AppCompatActivity() {
         val btnPharmacy = findViewById<Button>(R.id.btnPharmacy_Detail)
         val btnHistory = findViewById<Button>(R.id.btnHistory_Detail)
 
-        val medicationId = intent.getStringExtra("medication_id")
+        medicationId = intent.getStringExtra("medication_id")
 
-        if (medicationId == null) {
+        if (medicationId.isNullOrBlank()) {
             Toast.makeText(this, R.string.msg_not_found, Toast.LENGTH_SHORT).show()
             finish()
             return
         }
-
-        currentMedication = sharedMedicationRepository.getById(medicationId)
-
-        if (currentMedication == null) {
-            Toast.makeText(this, R.string.msg_not_found, Toast.LENGTH_SHORT).show()
-            finish()
-            return
-        }
-
-        populateDetails()
 
         btnBack.setOnClickListener {
             finish()
@@ -86,7 +84,10 @@ class   MedicationDetailActivity : AppCompatActivity() {
         }
 
         btnDelete.setOnClickListener {
-            showDeleteConfirmationDialog()
+            util.showDialogCondition(
+                this,
+                getString(R.string.TextDeleteQuestion)
+            ) { deleteMedication() }
         }
 
         btnHome.setOnClickListener {
@@ -109,6 +110,24 @@ class   MedicationDetailActivity : AppCompatActivity() {
         btnHistory.setOnClickListener {
             val intent = Intent(this, IntakeHistoryActivity::class.java)
             startActivity(intent)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        loadMedicationDetails()
+    }
+
+    private fun loadMedicationDetails() {
+        val id = medicationId ?: return
+        lifecycleScope.launch {
+            currentMedication = medicationViewModel.getMedicationById(id)
+            if (currentMedication != null) {
+                populateDetails()
+            } else {
+                Toast.makeText(this@MedicationDetailActivity, R.string.msg_not_found, Toast.LENGTH_SHORT).show()
+                finish()
+            }
         }
     }
 
@@ -140,9 +159,10 @@ class   MedicationDetailActivity : AppCompatActivity() {
             val med = currentMedication
             if (med != null && med.quantity > 0) {
                 val updated = med.copy(quantity = med.quantity - 1)
-                sharedMedicationRepository.updateMedication(updated)
-                currentMedication = updated
-                populateDetails()
+                medicationViewModel.updateMedication(updated) {
+                    currentMedication = updated
+                    populateDetails()
+                }
             }
             Toast.makeText(this, R.string.msg_intake_recorded, Toast.LENGTH_SHORT).show()
             dialog.dismiss()
@@ -151,31 +171,13 @@ class   MedicationDetailActivity : AppCompatActivity() {
         dialog.show()
     }
 
-    private fun showDeleteConfirmationDialog() {
-        val dialogView = layoutInflater.inflate(R.layout.dialog_delete_medication, null)
-        val dialog = AlertDialog.Builder(this)
-            .setView(dialogView)
-            .create()
-
-        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-
-        val btnCancel = dialogView.findViewById<Button>(R.id.btnCancel_DialogDelete)
-        val btnConfirm = dialogView.findViewById<Button>(R.id.btnConfirm_DialogDelete)
-
-        btnCancel.setOnClickListener {
-            dialog.dismiss()
+    private fun deleteMedication() {
+        val med = currentMedication ?: return
+        val progressDialog = util.showProgressDialog(this, getString(R.string.TextDeleting))
+        medicationViewModel.removeMedication(med.id) {
+            progressDialog.dismiss()
+            Toast.makeText(this, R.string.TextDeleteSuccess, Toast.LENGTH_SHORT).show()
+            finish()
         }
-
-        btnConfirm.setOnClickListener {
-            val med = currentMedication
-            if (med != null) {
-                sharedMedicationRepository.deleteMedication(med.id)
-                Toast.makeText(this, R.string.msg_delete_success, Toast.LENGTH_SHORT).show()
-                dialog.dismiss()
-                finish()
-            }
-        }
-
-        dialog.show()
     }
 }

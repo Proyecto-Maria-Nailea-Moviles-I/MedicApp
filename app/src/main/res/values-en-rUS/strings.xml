@@ -144,4 +144,18 @@
     <string name="dialog_take_message">Do you want to record taking this medication?</string>
     <string name="btnAccept">Accept</string>
     <string name="msg_intake_recorded">Intake recorded successfully</string>
+
+    <!-- Dialogs and Progress Strings from Teacher Example -->
+    <string name="TextSaveQuestion">Do you want to save changes?</string>
+    <string name="TextDeleteQuestion">Do you want to delete the medication?</string>
+    <string name="TextLoading">Loading&#8230;</string>
+    <string name="TextSaving">Saving&#8230;</string>
+    <string name="TextDeleting">Deleting&#8230;</string>
+    <string name="TextDataNoFound">Data not found</string>
+    <string name="TextDuplicateData">Medication ID already exists</string>
+    <string name="TextSaveSuccess">Saved successfully</string>
+    <string name="TextDeleteSuccess">Deleted successfully</string>
+    <string name="TextYes">Yes</string>
+    <string name="TextNo">No</string>
+    <string name="TextTitleDialogQuestion">Confirmation</string>
 </resources>

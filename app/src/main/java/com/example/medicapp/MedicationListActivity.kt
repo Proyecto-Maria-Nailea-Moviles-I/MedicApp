@@ -10,15 +10,18 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.medicapp.data.memory.sharedMedicationRepository
 import com.example.medicapp.domain.model.Medication
 import com.example.medicapp.domain.model.MedicationStatus
 import com.example.medicapp.util.util
+import com.example.medicapp.viewmodel.MedicationViewModel
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import kotlinx.coroutines.launch
 
 class MedicationListActivity : AppCompatActivity(), OnItemClickListener {
 
@@ -34,6 +37,10 @@ class MedicationListActivity : AppCompatActivity(), OnItemClickListener {
     private lateinit var btnFilterAll: Button
     private lateinit var btnFilterActive: Button
     private lateinit var btnFilterCompleted: Button
+
+    private val medicationViewModel: MedicationViewModel by viewModels {
+        MedicationViewModel.Factory(application)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -57,7 +64,6 @@ class MedicationListActivity : AppCompatActivity(), OnItemClickListener {
         val btnAdd = findViewById<FloatingActionButton>(R.id.btnAdd_List)
 
         val btnHome = findViewById<Button>(R.id.btnHome_List)
-        val btnMedicationList = findViewById<Button>(R.id.btnMedicationList_List)
         val btnPharmacy = findViewById<Button>(R.id.btnPharmacy_List)
         val btnHistory = findViewById<Button>(R.id.btnHistory_List)
 
@@ -108,10 +114,6 @@ class MedicationListActivity : AppCompatActivity(), OnItemClickListener {
             finish()
         }
 
-        btnMedicationList.setOnClickListener {
-            // Already on MedicationListActivity
-        }
-
         btnPharmacy.setOnClickListener {
             val intent = Intent(this, NearbyPharmaciesActivity::class.java)
             startActivity(intent)
@@ -152,25 +154,30 @@ class MedicationListActivity : AppCompatActivity(), OnItemClickListener {
     }
 
     private fun displayMedications() {
-        var list = sharedMedicationRepository.getMedications()
+        lifecycleScope.launch {
+            var list = medicationViewModel.getMedications()
 
-        if (searchQuery.isNotEmpty()) {
-            list = list.filter { it.name.contains(searchQuery, ignoreCase = true) }
-        }
+            if (searchQuery.isNotEmpty()) {
+                list = list.filter {
+                    it.name.contains(searchQuery, ignoreCase = true) ||
+                            it.id.contains(searchQuery, ignoreCase = true)
+                }
+            }
 
-        when (currentFilterStatus) {
-            FilterStatus.ACTIVE -> list = list.filter { it.status == MedicationStatus.ACTIVE }
-            FilterStatus.COMPLETED -> list = list.filter { it.status == MedicationStatus.COMPLETED }
-            FilterStatus.ALL -> {}
-        }
+            when (currentFilterStatus) {
+                FilterStatus.ACTIVE -> list = list.filter { it.status == MedicationStatus.ACTIVE }
+                FilterStatus.COMPLETED -> list = list.filter { it.status == MedicationStatus.COMPLETED }
+                FilterStatus.ALL -> {}
+            }
 
-        if (list.isEmpty()) {
-            tvEmpty.visibility = View.VISIBLE
-            rvMedication.visibility = View.GONE
-        } else {
-            tvEmpty.visibility = View.GONE
-            rvMedication.visibility = View.VISIBLE
-            medicationAdapter.updateList(list)
+            if (list.isEmpty()) {
+                tvEmpty.visibility = View.VISIBLE
+                rvMedication.visibility = View.GONE
+            } else {
+                tvEmpty.visibility = View.GONE
+                rvMedication.visibility = View.VISIBLE
+                medicationAdapter.updateList(list)
+            }
         }
     }
 }

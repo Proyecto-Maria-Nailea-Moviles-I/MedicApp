@@ -72,6 +72,31 @@
                 <TextView
                     android:layout_width="125dp"
                     android:layout_height="wrap_content"
+                    android:text="@string/lblMedicationId" />
+
+                <EditText
+                    android:id="@+id/txtId_Medication"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:inputType="text" />
+
+                <ImageButton
+                    android:id="@+id/btnSearch_Medication"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:contentDescription="@string/btn_search"
+                    app:srcCompat="@drawable/icon_search" />
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:layout_width="125dp"
+                    android:layout_height="wrap_content"
                     android:text="@string/lblMedicationName" />
 
                 <EditText
