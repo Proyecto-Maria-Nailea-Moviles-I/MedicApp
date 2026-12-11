@@ -1,39 +1,57 @@
 package com.example.medicapp.viewmodel
 
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
-import com.example.medicapp.data.memory.sharedMedicationRepository
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import com.example.medicapp.MedicAppApplication
 import com.example.medicapp.domain.model.Medication
 import com.example.medicapp.domain.repository.IMedicationRepository
+import kotlinx.coroutines.launch
 
-class MedicationViewModel(
-    private val repository: IMedicationRepository = sharedMedicationRepository
-) : ViewModel() {
+class MedicationViewModel(application: Application) : AndroidViewModel(application) {
 
-    fun getMedications(): List<Medication> {
+    private val repository: IMedicationRepository =
+        (application as MedicAppApplication).medicationRepository
+
+    suspend fun getMedications(): List<Medication> {
         return repository.getMedications()
     }
 
-    fun getMedicationById(id: String): Medication? {
+    suspend fun getMedicationById(id: String): Medication? {
         return repository.getById(id)
     }
 
-    fun saveMedication(medication: Medication) {
-        repository.addMedication(medication)
+    fun saveMedication(medication: Medication, onComplete: (() -> Unit)? = null) {
+        viewModelScope.launch {
+            repository.addMedication(medication)
+            onComplete?.invoke()
+        }
     }
 
-    fun updateMedication(medication: Medication) {
-        repository.updateMedication(medication)
+    fun updateMedication(medication: Medication, onComplete: (() -> Unit)? = null) {
+        viewModelScope.launch {
+            repository.updateMedication(medication)
+            onComplete?.invoke()
+        }
     }
 
-    fun removeMedication(id: String) {
-        repository.deleteMedication(id)
+    fun removeMedication(id: String, onComplete: (() -> Unit)? = null) {
+        viewModelScope.launch {
+            repository.deleteMedication(id)
+            onComplete?.invoke()
+        }
     }
 
-    companion object {
-        fun getMedications(): List<Medication> = sharedMedicationRepository.getMedications()
-        fun getMedicationById(id: String): Medication? = sharedMedicationRepository.getById(id)
-        fun saveMedication(medication: Medication) = sharedMedicationRepository.addMedication(medication)
-        fun updateMedication(medication: Medication) = sharedMedicationRepository.updateMedication(medication)
-        fun removeMedication(id: String) = sharedMedicationRepository.deleteMedication(id)
+    class Factory(private val application: Application) : ViewModelProvider.Factory {
+        override fun <T : ViewModel> create(modelClass: Class<T>): T {
+            if (modelClass.isAssignableFrom(MedicationViewModel::class.java)) {
+                @Suppress("UNCHECKED_CAST")
+                return MedicationViewModel(application) as T
+            } else {
+                throw IllegalArgumentException("Unknown ViewModel class")
+            }
+        }
     }
 }

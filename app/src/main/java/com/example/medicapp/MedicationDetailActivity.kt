@@ -6,15 +6,19 @@ import android.widget.Button
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import com.example.medicapp.data.memory.sharedMedicationRepository
+import androidx.lifecycle.lifecycleScope
 import com.example.medicapp.domain.model.Medication
 import com.example.medicapp.util.util
+import com.example.medicapp.viewmodel.MedicationViewModel
+import kotlinx.coroutines.launch
 
-class   MedicationDetailActivity : AppCompatActivity() {
+class MedicationDetailActivity : AppCompatActivity() {
 
     private var currentMedication: Medication? = null
+    private var medicationId: String? = null
 
     private lateinit var tvName: TextView
     private lateinit var tvDosage: TextView
@@ -26,6 +30,10 @@ class   MedicationDetailActivity : AppCompatActivity() {
     private lateinit var tvEndDate: TextView
     private lateinit var tvStatus: TextView
     private lateinit var tvNotes: TextView
+
+    private val medicationViewModel: MedicationViewModel by viewModels {
+        MedicationViewModel.Factory(application)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,23 +60,13 @@ class   MedicationDetailActivity : AppCompatActivity() {
         val btnPharmacy = findViewById<Button>(R.id.btnPharmacy_Detail)
         val btnHistory = findViewById<Button>(R.id.btnHistory_Detail)
 
-        val medicationId = intent.getStringExtra("medication_id")
+        medicationId = intent.getStringExtra("medication_id")
 
-        if (medicationId == null) {
+        if (medicationId.isNullOrBlank()) {
             Toast.makeText(this, R.string.msg_not_found, Toast.LENGTH_SHORT).show()
             finish()
             return
         }
-
-        currentMedication = sharedMedicationRepository.getById(medicationId)
-
-        if (currentMedication == null) {
-            Toast.makeText(this, R.string.msg_not_found, Toast.LENGTH_SHORT).show()
-            finish()
-            return
-        }
-
-        populateDetails()
 
         btnBack.setOnClickListener {
             finish()
@@ -92,7 +90,10 @@ class   MedicationDetailActivity : AppCompatActivity() {
         }
 
         btnDelete.setOnClickListener {
-            showDeleteConfirmationDialog()
+            util.showDialogCondition(
+                this,
+                getString(R.string.TextDeleteQuestion)
+            ) { deleteMedication() }
         }
 
         btnHome.setOnClickListener {
@@ -192,7 +193,6 @@ class   MedicationDetailActivity : AppCompatActivity() {
 
             dialog.dismiss()
         }
-
         dialog.show()
     }
 
@@ -238,7 +238,5 @@ class   MedicationDetailActivity : AppCompatActivity() {
                 finish()
             }
         }
-
-        dialog.show()
     }
 }

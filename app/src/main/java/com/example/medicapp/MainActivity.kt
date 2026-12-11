@@ -1,16 +1,23 @@
 package com.example.medicapp
 
-import android.os.Bundle
 import android.content.Intent
+import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.medicapp.data.memory.sharedMedicationRepository
+import androidx.lifecycle.lifecycleScope
+import com.example.medicapp.viewmodel.MedicationViewModel
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
+
+    private val medicationViewModel: MedicationViewModel by viewModels {
+        MedicationViewModel.Factory(application)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,21 +36,18 @@ class MainActivity : AppCompatActivity() {
         }
 
         val btnMedicationList = findViewById<Button>(R.id.btnMedicationList_Main)
-
         btnMedicationList.setOnClickListener {
             val intent = Intent(this, MedicationListActivity::class.java)
             startActivity(intent)
         }
 
         val btnPharmacy = findViewById<Button>(R.id.btnPharmacy_Main)
-
         btnPharmacy.setOnClickListener {
             val intent = Intent(this, NearbyPharmaciesActivity::class.java)
             startActivity(intent)
         }
 
         val btnHistory = findViewById<Button>(R.id.btnHistory_Main)
-
         btnHistory.setOnClickListener {
             val intent = Intent(this, IntakeHistoryActivity::class.java)
             startActivity(intent)
@@ -53,23 +57,19 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
 
-        val medications = sharedMedicationRepository.getMedications()
+        lifecycleScope.launch {
+            val medications = medicationViewModel.getMedications()
+            val tvMedications = findViewById<TextView>(R.id.tvNoMedications_Main)
 
-        val tvMedications = findViewById<TextView>(
-            R.id.tvNoMedications_Main
-        )
-
-        if (medications.isEmpty()) {
-            tvMedications.setText(R.string.home_no_medications)
-        } else {
-            var medicationList = ""
-
-            for (medication in medications) {
-                medicationList += medication.name + " - "
-                medicationList += medication.dosage + "\n"
+            if (medications.isEmpty()) {
+                tvMedications.setText(R.string.home_no_medications)
+            } else {
+                var medicationList = ""
+                for (medication in medications) {
+                    medicationList += "${medication.name} - ${medication.dosage}\n"
+                }
+                tvMedications.text = medicationList
             }
-
-            tvMedications.text = medicationList
         }
     }
 }
