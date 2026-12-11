@@ -129,8 +129,6 @@
     <string name="btn_clear_filters">Limpiar filtros</string>
     <string name="msg_filters_applied">Filtros aplicados</string>
     <string name="msg_filters_cleared">Filtros limpiados</string>
-
-    <!-- Medication Detail Strings -->
     <string name="detail_title">Detalle</string>
     <string name="lbl_next_intake">Próxima toma</string>
     <string name="btn_take_medication">Marcar como tomada</string>
@@ -144,8 +142,6 @@
     <string name="dialog_take_message">¿Desea registrar la toma de este medicamento?</string>
     <string name="btnAccept">Aceptar</string>
     <string name="msg_intake_recorded">Toma registrada correctamente</string>
-
-    <!-- Dialogs and Progress Strings from Teacher Example -->
     <string name="TextSaveQuestion">¿Desea guardar los cambios?</string>
     <string name="TextDeleteQuestion">¿Desea eliminar el medicamento?</string>
     <string name="TextLoading">Cargando...</string>
@@ -158,4 +154,8 @@
     <string name="TextYes">Sí</string>
     <string name="TextNo">No</string>
     <string name="TextTitleDialogQuestion">Confirmación</string>
+    <string name="btn_complete_medication">Finalizar tratamiento</string>
+    <string name="confirm_complete_medication">¿Está seguro de que desea marcar este medicamento como finalizado?</string>
+    <string name="msg_medication_completed">Medicamento marcado como finalizado correctamente</string>
+
 </resources>

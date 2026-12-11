@@ -10,6 +10,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -25,7 +26,11 @@ import kotlinx.coroutines.launch
 
 class MedicationListActivity : AppCompatActivity(), OnItemClickListener {
 
-    private enum class FilterStatus { ALL, ACTIVE, COMPLETED }
+    private enum class FilterStatus {
+        ALL,
+        ACTIVE,
+        COMPLETED
+    }
 
     private var currentFilterStatus = FilterStatus.ALL
     private var searchQuery = ""
@@ -34,6 +39,7 @@ class MedicationListActivity : AppCompatActivity(), OnItemClickListener {
     private lateinit var medicationAdapter: MedicationListAdapter
     private lateinit var tvEmpty: TextView
     private lateinit var txtSearch: EditText
+
     private lateinit var btnFilterAll: Button
     private lateinit var btnFilterActive: Button
     private lateinit var btnFilterCompleted: Button
@@ -44,6 +50,7 @@ class MedicationListActivity : AppCompatActivity(), OnItemClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         setContentView(R.layout.activity_medication_list)
 
         rvMedication = findViewById(R.id.rvMedication_List)
@@ -54,30 +61,55 @@ class MedicationListActivity : AppCompatActivity(), OnItemClickListener {
         btnFilterActive = findViewById(R.id.btnFilterActive_List)
         btnFilterCompleted = findViewById(R.id.btnFilterCompleted_List)
 
-        medicationAdapter = MedicationListAdapter(emptyList(), this)
-        val layoutManager = LinearLayoutManager(applicationContext)
-        rvMedication.layoutManager = layoutManager
+        medicationAdapter = MedicationListAdapter(
+            emptyList(),
+            this
+        )
+
+        rvMedication.layoutManager = LinearLayoutManager(this)
         rvMedication.adapter = medicationAdapter
 
-        val btnBack = findViewById<ImageButton>(R.id.btnBack_List)
-        val btnFilter = findViewById<ImageButton>(R.id.btnFilter_List)
-        val btnAdd = findViewById<FloatingActionButton>(R.id.btnAdd_List)
+        val btnBack = findViewById<ImageButton>(
+            R.id.btnBack_List
+        )
 
-        val btnHome = findViewById<Button>(R.id.btnHome_List)
-        val btnPharmacy = findViewById<Button>(R.id.btnPharmacy_List)
-        val btnHistory = findViewById<Button>(R.id.btnHistory_List)
+        val btnFilter = findViewById<ImageButton>(
+            R.id.btnFilter_List
+        )
+
+        val btnAdd = findViewById<FloatingActionButton>(
+            R.id.btnAdd_List
+        )
+
+        val btnHome = findViewById<Button>(
+            R.id.btnHome_List
+        )
+
+        val btnPharmacy = findViewById<Button>(
+            R.id.btnPharmacy_List
+        )
+
+        val btnHistory = findViewById<Button>(
+            R.id.btnHistory_List
+        )
 
         btnBack.setOnClickListener {
             finish()
         }
 
         btnAdd.setOnClickListener {
-            val intent = Intent(this, MedicationActivity::class.java)
+            val intent = Intent(
+                this,
+                MedicationActivity::class.java
+            )
             startActivity(intent)
         }
 
         btnFilter.setOnClickListener {
-            val intent = Intent(this, MedicationFiltersActivity::class.java)
+            val intent = Intent(
+                this,
+                MedicationFiltersActivity::class.java
+            )
             startActivity(intent)
         }
 
@@ -99,28 +131,54 @@ class MedicationListActivity : AppCompatActivity(), OnItemClickListener {
             displayMedications()
         }
 
-        txtSearch.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                searchQuery = s?.toString()?.trim() ?: ""
-                displayMedications()
+        txtSearch.addTextChangedListener(
+            object : TextWatcher {
+
+                override fun beforeTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    count: Int,
+                    after: Int
+                ) {
+                }
+
+                override fun onTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    before: Int,
+                    count: Int
+                ) {
+                    searchQuery = s?.toString()?.trim() ?: ""
+                    displayMedications()
+                }
+
+                override fun afterTextChanged(s: Editable?) {
+                }
             }
-            override fun afterTextChanged(s: Editable?) {}
-        })
+        )
 
         btnHome.setOnClickListener {
-            val intent = Intent(this, MainActivity::class.java)
+            val intent = Intent(
+                this,
+                MainActivity::class.java
+            )
             startActivity(intent)
             finish()
         }
 
         btnPharmacy.setOnClickListener {
-            val intent = Intent(this, NearbyPharmaciesActivity::class.java)
+            val intent = Intent(
+                this,
+                NearbyPharmaciesActivity::class.java
+            )
             startActivity(intent)
         }
 
         btnHistory.setOnClickListener {
-            val intent = Intent(this, IntakeHistoryActivity::class.java)
+            val intent = Intent(
+                this,
+                IntakeHistoryActivity::class.java
+            )
             startActivity(intent)
         }
 
@@ -142,44 +200,100 @@ class MedicationListActivity : AppCompatActivity(), OnItemClickListener {
     }
 
     private fun updateFilterButtonStyles() {
-        val blueColor = ContextCompat.getColor(this, R.color.home_blue)
+
+        val blueColor = ContextCompat.getColor(
+            this,
+            R.color.home_blue
+        )
+
         val whiteColor = Color.WHITE
 
-        btnFilterAll.setBackgroundColor(if (currentFilterStatus == FilterStatus.ALL) blueColor else whiteColor)
-        btnFilterAll.setTextColor(if (currentFilterStatus == FilterStatus.ALL) whiteColor else blueColor)
+        btnFilterAll.setBackgroundColor(
+            if (currentFilterStatus == FilterStatus.ALL)
+                blueColor else whiteColor
+        )
 
-        btnFilterActive.setBackgroundColor(if (currentFilterStatus == FilterStatus.ACTIVE) blueColor else whiteColor)
-        btnFilterActive.setTextColor(if (currentFilterStatus == FilterStatus.ACTIVE) whiteColor else blueColor)
+        btnFilterAll.setTextColor(
+            if (currentFilterStatus == FilterStatus.ALL)
+                whiteColor else blueColor
+        )
 
-        btnFilterCompleted.setBackgroundColor(if (currentFilterStatus == FilterStatus.COMPLETED) blueColor else whiteColor)
-        btnFilterCompleted.setTextColor(if (currentFilterStatus == FilterStatus.COMPLETED) whiteColor else blueColor)
+        btnFilterActive.setBackgroundColor(
+            if (currentFilterStatus == FilterStatus.ACTIVE)
+                blueColor else whiteColor
+        )
+
+        btnFilterActive.setTextColor(
+            if (currentFilterStatus == FilterStatus.ACTIVE)
+                whiteColor else blueColor
+        )
+
+        btnFilterCompleted.setBackgroundColor(
+            if (currentFilterStatus == FilterStatus.COMPLETED)
+                blueColor else whiteColor
+        )
+
+        btnFilterCompleted.setTextColor(
+            if (currentFilterStatus == FilterStatus.COMPLETED)
+                whiteColor else blueColor
+        )
     }
 
     private fun displayMedications() {
+
         lifecycleScope.launch {
-            var list = medicationViewModel.getMedications()
 
-            if (searchQuery.isNotEmpty()) {
-                list = list.filter {
-                    it.name.contains(searchQuery, ignoreCase = true) ||
-                            it.id.contains(searchQuery, ignoreCase = true)
+            try {
+                var list = medicationViewModel.getMedications()
+
+                if (searchQuery.isNotEmpty()) {
+                    list = list.filter {
+                        it.name.contains(
+                            searchQuery,
+                            ignoreCase = true
+                        ) ||
+                                it.id.contains(
+                                    searchQuery,
+                                    ignoreCase = true
+                                )
+                    }
                 }
+
+                when (currentFilterStatus) {
+
+                    FilterStatus.ACTIVE -> {
+                        list = list.filter {
+                            it.status == MedicationStatus.ACTIVE
+                        }
+                    }
+
+                    FilterStatus.COMPLETED -> {
+                        list = list.filter {
+                            it.status == MedicationStatus.COMPLETED
+                        }
+                    }
+
+                    FilterStatus.ALL -> {
+                    }
+                }
+
+                medicationAdapter.updateList(list)
+
+                if (list.isEmpty()) {
+                    tvEmpty.visibility = View.VISIBLE
+                    rvMedication.visibility = View.GONE
+                } else {
+                    tvEmpty.visibility = View.GONE
+                    rvMedication.visibility = View.VISIBLE
+                }
+
+            } catch (e: Exception) {
+                Toast.makeText(
+                    this@MedicationListActivity,
+                    e.message ?: "Error loading medications",
+                    Toast.LENGTH_LONG
+                ).show()
             }
-
-            when (currentFilterStatus) {
-                FilterStatus.ACTIVE -> list = list.filter { it.status == MedicationStatus.ACTIVE }
-                FilterStatus.COMPLETED -> list = list.filter { it.status == MedicationStatus.COMPLETED }
-                FilterStatus.ALL -> {}
-            }
-
-        medicationAdapter.updateList(list)
-
-        if (list.isEmpty()) {
-            tvEmpty.visibility = View.VISIBLE
-            rvMedication.visibility = View.GONE
-        } else {
-            tvEmpty.visibility = View.GONE
-            rvMedication.visibility = View.VISIBLE
         }
     }
 }

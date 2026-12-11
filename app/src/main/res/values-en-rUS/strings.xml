@@ -144,8 +144,6 @@
     <string name="dialog_take_message">Do you want to record taking this medication?</string>
     <string name="btnAccept">Accept</string>
     <string name="msg_intake_recorded">Intake recorded successfully</string>
-
-    <!-- Dialogs and Progress Strings from Teacher Example -->
     <string name="TextSaveQuestion">Do you want to save changes?</string>
     <string name="TextDeleteQuestion">Do you want to delete the medication?</string>
     <string name="TextLoading">Loading&#8230;</string>
@@ -158,4 +156,8 @@
     <string name="TextYes">Yes</string>
     <string name="TextNo">No</string>
     <string name="TextTitleDialogQuestion">Confirmation</string>
+    <string name="btn_complete_medication">Complete treatment</string>
+    <string name="confirm_complete_medication">Are you sure you want to mark this medication as completed?</string>
+    <string name="msg_medication_completed">Medication marked as completed successfully</string>
+
 </resources>
