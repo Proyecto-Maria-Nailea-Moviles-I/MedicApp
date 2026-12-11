@@ -2,7 +2,7 @@
 
 ## Integrantes
 
-María Del Mar Murillo Chaves
+María Del Mar Murillo Chaves,
 Yudel Nailea Soto González
 
 ## Descripción
