@@ -105,4 +105,5 @@ Con estos cambios logramos que las principales funcionalidades de MedicApp traba
 
 - **Mejorar el resumen de la pantalla de inicio:** actualmente podemos ver los medicamentos registrados, pero queremos que también muestre las próximas tomas programadas y otra información útil para el usuario.
 
-### Link del video
+### Link del video 
+https://drive.google.com/file/d/11UTzquirEqn48yW5DJIAzetYmmHayZbs/view?usp=sharing
