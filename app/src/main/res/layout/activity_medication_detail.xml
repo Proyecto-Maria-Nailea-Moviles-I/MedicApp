@@ -9,7 +9,6 @@
     android:background="@color/home_background"
     tools:context=".MedicationDetailActivity">
 
-    <!-- Header Bar -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header_Detail"
         android:layout_width="0dp"
@@ -47,7 +46,6 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Detail Scroll Area -->
     <ScrollView
         android:id="@+id/scrollDetail"
         android:layout_width="0dp"
@@ -64,12 +62,11 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Image Area / Placeholder -->
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="140dp"
-                android:background="@android:color/white"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="16dp"
+                android:background="@android:color/white">
 
                 <ImageView
                     android:id="@+id/imgMedication_Detail"
@@ -82,7 +79,6 @@
 
             </FrameLayout>
 
-            <!-- Medication Details Table -->
             <TableLayout
                 android:id="@+id/tableDetail_Medication"
                 android:layout_width="match_parent"
@@ -285,7 +281,6 @@
 
             </TableLayout>
 
-            <!-- Action Buttons -->
             <Button
                 android:id="@+id/btnTake_Detail"
                 android:layout_width="match_parent"
@@ -298,6 +293,16 @@
                 app:icon="@drawable/icon_check"
                 app:iconGravity="textStart"
                 app:iconTint="@android:color/white" />
+
+            <Button
+                android:id="@+id/btnComplete_Detail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="@color/home_blue"
+                android:text="@string/btn_complete_medication"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white" />
 
             <Button
                 android:id="@+id/btnEdit_Detail"
@@ -319,6 +324,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
                 android:backgroundTint="@android:color/white"
                 android:text="@string/btn_delete_medication"
                 android:textAllCaps="false"
@@ -331,7 +337,6 @@
 
     </ScrollView>
 
-    <!-- Bottom Navigation Bar -->
     <TableLayout
         android:id="@+id/tableNavigation_Detail"
         android:layout_width="0dp"

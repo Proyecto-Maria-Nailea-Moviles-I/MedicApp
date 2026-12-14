@@ -1,17 +1,17 @@
 package com.example.medicapp.domain.repository
 
 import com.example.medicapp.domain.model.Medication
+import kotlinx.coroutines.flow.Flow
 
 interface IMedicationRepository {
 
-    fun getMedications(): List<Medication>
+    fun getMedications(): Flow<List<Medication>>
 
-    fun getById(id: String): Medication?
+    suspend fun getById(id: String): Medication?
 
-    fun addMedication(medication: Medication)
+    suspend fun addMedication(medication: Medication)
 
-    fun updateMedication(medication: Medication)
+    suspend fun updateMedication(medication: Medication)
 
-    fun deleteMedication(id: String)
-
+    suspend fun deleteMedication(id: String)
 }
