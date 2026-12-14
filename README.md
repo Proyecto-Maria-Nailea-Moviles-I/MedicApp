@@ -54,6 +54,23 @@ Muestra mensajes importantes y solicita confirmación antes de realizar acciones
 
 Para esta entrega nos enfocamos principalmente en implementar las operaciones CRUD y conectar nuestra aplicación con una base de datos local utilizando Room.
 
+### Distribución de Trabajo por Integrante
+
+#### María Del Mar Murillo Chaves
+- Implementación de la base de datos local mediante Room.
+- Creación de entidades, DAO y convertidores.
+- Implementación del repositorio de medicamentos.
+- Persistencia local de medicamentos e historial de tomas.
+
+#### Yudel Nailea Soto González
+- Integración de Room con el ViewModel y las pantallas de la aplicación.
+- Implementación de las operaciones CRUD: crear, consultar, actualizar y eliminar medicamentos.
+- Búsqueda de medicamentos por ID y nombre.
+- Búsqueda de medicamentos para activar el modo de edición.
+- Diálogo de confirmación antes de actualizar un medicamento.
+- Diálogo de confirmación antes de eliminar un medicamento.
+- Integración de los datos persistidos con la interfaz de usuario.
+
 ### Funcionalidades completadas
 
 - **Registro de medicamentos:** ya podemos agregar medicamentos ingresando su nombre, dosis, presentación, frecuencia, horarios, cantidad disponible, fecha de finalización y notas.
